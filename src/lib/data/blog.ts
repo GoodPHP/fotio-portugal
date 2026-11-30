@@ -5,6 +5,7 @@ import { WHAT_TO_WEAR_PHOTOSHOOT_PORTUGAL } from '../blog/what-to-wear-photoshoo
 import { LISBON_PHOTOSHOOT_LOCATIONS } from '../blog/lisbon-photoshoot-locations';
 import { REAL_ESTATE_PHOTOGRAPHY_PORTUGAL } from '../blog/real-estate-photography-portugal';
 import { GETTING_MARRIED_IN_PORTUGAL } from '../blog/getting-married-in-portugal';
+import { PHOTOGRAPHER_COST_PORTUGAL } from '../blog/photographer-cost-portugal';
 import { BLOG_GUIDES } from './blog-guides';
 
 /**
@@ -19,6 +20,7 @@ import { BLOG_GUIDES } from './blog-guides';
  * Still planned: where permission is needed to photograph.
  */
 export const BLOG_POSTS: BlogPost[] = [
+  PHOTOGRAPHER_COST_PORTUGAL,
   GETTING_MARRIED_IN_PORTUGAL,
   REAL_ESTATE_PHOTOGRAPHY_PORTUGAL,
   LISBON_PHOTOSHOOT_LOCATIONS,
