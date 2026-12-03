@@ -10,12 +10,12 @@ test('tokens are filled from the catalogue, not from the copy', () => {
   // Act
   const en = fillLeafTokens('From {price}, {duration} of coverage.', wedding, 'en');
   // Assert
-  assert.equal(en, 'From €1,400, 10 hours of coverage.');
+  assert.equal(en, 'From €1,900, 10 hours of coverage.');
 });
 
 test('tokens follow the locale formatting', () => {
   const pt = fillLeafTokens('Desde {price}.', wedding, 'pt');
-  assert.match(pt, /^Desde 1\s?400\s?€\.$/u);
+  assert.match(pt, /^Desde 1\s?900\s?€\.$/u);
 });
 
 test('photo count and delivery tokens resolve', () => {

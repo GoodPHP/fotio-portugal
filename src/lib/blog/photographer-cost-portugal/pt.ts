@@ -4,23 +4,24 @@ import type { ArticleLocale } from '../types';
 export const pt: ArticleLocale = {
   title: 'Quanto custa um fotógrafo em Portugal',
   summary:
-    'Preços de fotógrafo em Portugal: 200 € por 30 minutos e 15 a 20 fotografias editadas, 1400 € por um casamento, e o que faz o preço mudar entre os dois.',
+    'Preços de fotógrafo em Portugal: 270 € por 30 minutos e 15 a 20 fotografias editadas, 1900 € por um casamento, e o que faz o preço mudar entre os dois.',
   coverAlt: 'Uma família fotografada numa sessão em Portugal',
   section: 'Preços',
-  body: `> **Resposta curta:** neste site, uma sessão de 30 minutos com 15 a 20 fotografias editadas começa nos 200 €: casal, família, pedido de casamento, retrato, gravidez, retrato corporativo e imobiliário partem todos daí. Os formatos mais longos custam mais porque demoram mais: 290 € a marca pessoal, 320 € a fotografia gastronómica, 350 € o batizado, 450 € um evento de empresa, 900 € o casamento íntimo e 1400 € um dia de casamento. O preço é confirmado por escrito antes de reservar.
+  body: `> **Resposta curta:** neste site, uma sessão de 30 minutos com 15 a 20 fotografias editadas começa nos 270 €: casal, família, retrato, gravidez, retrato corporativo e imobiliário partem todos daí. O pedido de casamento começa nos 350 €, porque o fotógrafo reconhece o local e trabalha escondido até à pergunta. Os formatos mais longos custam mais porque demoram mais: 390 € a marca pessoal, 450 € a fotografia gastronómica, 450 € o batizado, 600 € um evento de empresa, 1200 € o casamento íntimo e 1900 € um dia de casamento. O preço é confirmado por escrito antes de reservar.
 
 "Quanto custa um fotógrafo?" costuma ter como resposta "depende", o que é verdade e não ajuda. Este guia põe lado a lado os nossos preços publicados, explica o que cada um inclui e lista o que faz um orçamento subir, para poder comparar o que é comparável, seja com quem for. Não cita preços de outros fotógrafos: não temos números fiáveis sobre eles, e uma média inventada para um artigo não lhe servia de nada.
 
-## As sessões curtas: 200 €
+## As sessões curtas: desde 270 €
 
-A maior parte do que se reserva é uma sessão curta: um casal num miradouro, uma família na praia, um pedido de casamento, um retrato. Começam todas no mesmo preço, porque levam o mesmo tempo.
+A maior parte do que se reserva é uma sessão curta: um casal num miradouro, uma família na praia, um retrato. Começam todas no mesmo preço, porque levam o mesmo tempo. O pedido de casamento custa um pouco mais: a mesma meia hora, mais a preparação que mantém o fotógrafo escondido até aparecer o anel.
 
 | Sessão | Desde | Tempo | Fotografias editadas |
 | --- | --- | --- | --- |
-| [Casal](/services/couple), [família](/services/family), [pedido de casamento](/services/proposal) | 200 € | 30 min | 15–20 |
-| [Retrato](/services/portrait), [gravidez](/services/maternity), [recém-nascido](/services/newborn) | 200 € | 30 min | 15–20 |
-| [Retrato corporativo](/services/headshots), [book de modelo](/services/book-de-modelo), [finalistas](/services/finalistas) | 200 € | 30 min | 15–20 |
-| [Imobiliário e Alojamento Local](/services/real-estate) | 200 € | 30 min | 15–20 |
+| [Casal](/services/couple), [família](/services/family) | 270 € | 30 min | 15–20 |
+| [Retrato](/services/portrait), [gravidez](/services/maternity), [recém-nascido](/services/newborn) | 270 € | 30 min | 15–20 |
+| [Retrato corporativo](/services/headshots), [book de modelo](/services/book-de-modelo), [finalistas](/services/finalistas) | 270 € | 30 min | 15–20 |
+| [Imobiliário e Alojamento Local](/services/real-estate) | 270 € | 30 min | 15–20 |
+| [Pedido de casamento](/services/proposal) | 350 € | 30 min | 15–20 |
 
 A entrega vai de 24 horas no imobiliário a 48–72 horas na maioria dos retratos; cada página de serviço indica a sua.
 
@@ -28,12 +29,12 @@ A entrega vai de 24 horas no imobiliário a 48–72 horas na maioria dos retrato
 
 | Sessão | Desde | Tempo | Fotografias editadas | Galeria em |
 | --- | --- | --- | --- | --- |
-| [Marca pessoal](/services/personal-brand) | 290 € | 2 h 30 | 60 | 72 horas |
-| [Fotografia gastronómica](/services/food) | 320 € | 3 h | 30 | 72 horas |
-| [Batizado](/services/batizado) | 350 € | 4 h | 120 | 7 dias |
-| [Evento de empresa](/services/eventos-de-empresa) | 450 € | 5 h | 200 | 72 horas |
-| [Casamento íntimo](/services/elopement) | 900 € | 5 h | 200 | 2 semanas |
-| [Casamento](/services/wedding) | 1400 € | 10 h | 400 | 3 semanas |
+| [Marca pessoal](/services/personal-brand) | 390 € | 2 h 30 | 60 | 72 horas |
+| [Fotografia gastronómica](/services/food) | 450 € | 3 h | 30 | 72 horas |
+| [Batizado](/services/batizado) | 450 € | 4 h | 120 | 7 dias |
+| [Evento de empresa](/services/eventos-de-empresa) | 600 € | 5 h | 200 | 72 horas |
+| [Casamento íntimo](/services/elopement) | 1200 € | 5 h | 200 | 2 semanas |
+| [Casamento](/services/wedding) | 1900 € | 10 h | 400 | 3 semanas |
 
 O salto de um retrato para um casamento não é uma tarifa diferente pelo mesmo trabalho. Um dia de casamento são dez horas no local em vez de meia hora, e quatrocentas fotografias acabadas em vez de vinte.
 
@@ -75,12 +76,12 @@ Todos os preços de partida estão na página de [preços](/pricing). Escolha a 
     {
       question: 'Quanto custa uma sessão fotográfica de 30 minutos em Portugal?',
       answer:
-        'Neste site, 200 € por 30 minutos e 15 a 20 fotografias editadas, para casal, família, pedido de casamento, retrato, retrato corporativo e imobiliário. O preço é confirmado por escrito antes de reservar.',
+        'Neste site, 270 € por 30 minutos e 15 a 20 fotografias editadas, para casal, família, retrato, retrato corporativo e imobiliário; o pedido de casamento começa nos 350 €. O preço é confirmado por escrito antes de reservar.',
     },
     {
       question: 'Quanto custa um fotógrafo de casamento em Portugal?',
       answer:
-        'A nossa cobertura de casamento começa nos 1400 € por dez horas e 400 fotografias editadas, entregues em três semanas. Um casamento íntimo começa nos 900 € por cinco horas.',
+        'A nossa cobertura de casamento começa nos 1900 € por dez horas e 400 fotografias editadas, entregues em três semanas. Um casamento íntimo começa nos 1200 € por cinco horas.',
     },
     {
       question: 'A deslocação está incluída?',
