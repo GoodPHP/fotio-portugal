@@ -11,8 +11,8 @@ export const BUSINESS_SERVICE_SEO: Record<string, ServiceSeo> = {
   headshots: {
     title: { en: 'Corporate Headshots', pt: 'Retrato corporativo' },
     description: {
-      en: 'One consistent look across a team, or one portrait that does not look like a passport photo. 30 minutes, 15–20 retouched images per person. From €200.',
-      pt: 'Um registo coerente para toda a equipa, ou um retrato que não pareça fotografia tipo passe. 30 minutos, 15 a 20 imagens retocadas por pessoa. Desde 200 €.',
+      en: 'One consistent look across a team, or one portrait that does not look like a passport photo. 30 minutes, 15–20 retouched images per person. From €270.',
+      pt: 'Um registo coerente para toda a equipa, ou um retrato que não pareça fotografia tipo passe. 30 minutos, 15 a 20 imagens retocadas por pessoa. Desde 270 €.',
     },
     heading: { en: 'Consistency is the product', pt: 'A coerência é o produto' },
     paragraphs: {
@@ -30,8 +30,8 @@ export const BUSINESS_SERVICE_SEO: Record<string, ServiceSeo> = {
   'personal-brand': {
     title: { en: 'Personal Branding Session', pt: 'Sessão de personal branding' },
     description: {
-      en: 'A library of images for a site, a deck and a year of posts, made in one afternoon: two and a half hours, 60 retouched photographs. From €290.',
-      pt: 'Um acervo de imagens para um site, uma apresentação e um ano de publicações, feito numa tarde: duas horas e meia, 60 fotografias. Desde 290 €.',
+      en: 'A library of images for a site, a deck and a year of posts, made in one afternoon: two and a half hours, 60 retouched photographs. From €390.',
+      pt: 'Um acervo de imagens para um site, uma apresentação e um ano de publicações, feito numa tarde: duas horas e meia, 60 fotografias. Desde 390 €.',
     },
     heading: { en: 'One afternoon, a year of material', pt: 'Uma tarde, um ano de material' },
     paragraphs: {
@@ -87,8 +87,8 @@ export const BUSINESS_SERVICE_SEO: Record<string, ServiceSeo> = {
   'real-estate': {
     title: { en: 'Property & Alojamento Local Photos', pt: 'Fotografia imobiliária e AL' },
     description: {
-      en: 'Interiors shot at the hour the rooms get their light, verticals corrected and colour cast removed. 30 minutes, 15–20 images, delivered in 24h. From €200.',
-      pt: 'Interiores fotografados à hora em que as divisões apanham luz, verticais corrigidas e dominantes removidas. 30 minutos, 15 a 20 imagens em 24 h. Desde 200 €.',
+      en: 'Interiors shot at the hour the rooms get their light, verticals corrected and colour cast removed. 30 minutes, 15–20 images, delivered in 24h. From €270.',
+      pt: 'Interiores fotografados à hora em que as divisões apanham luz, verticais corrigidas e dominantes removidas. 30 minutos, 15 a 20 imagens em 24 h. Desde 270 €.',
     },
     heading: { en: 'Photograph the flat when the flat has light', pt: 'Fotografe a casa quando a casa tem luz' },
     paragraphs: {
@@ -106,8 +106,8 @@ export const BUSINESS_SERVICE_SEO: Record<string, ServiceSeo> = {
   food: {
     title: { en: 'Restaurant & Food Photography', pt: 'Fotografia gastronómica' },
     description: {
-      en: 'A menu photographed in one service, in the room it is served in: up to twelve dishes, 30 retouched images, delivered in 72 hours. From €320.',
-      pt: 'Uma ementa fotografada num serviço, na sala onde é servida: até doze pratos, 30 imagens retocadas, entrega em 72 horas. Desde 320 €.',
+      en: 'A menu photographed in one service, in the room it is served in: up to twelve dishes, 30 retouched images, delivered in 72 hours. From €450.',
+      pt: 'Uma ementa fotografada num serviço, na sala onde é servida: até doze pratos, 30 imagens retocadas, entrega em 72 horas. Desde 450 €.',
     },
     heading: { en: 'In the room, not in a studio', pt: 'Na sala, não em estúdio' },
     paragraphs: {
@@ -125,8 +125,8 @@ export const BUSINESS_SERVICE_SEO: Record<string, ServiceSeo> = {
   'book-de-modelo': {
     title: { en: 'Model Portfolio Session', pt: 'Book de modelo' },
     description: {
-      en: 'Agency digitals and one editorial look in the same portfolio: 30 minutes, 15–20 retouched photographs, private gallery within a week. From €200, fixed.',
-      pt: 'Polaroids de agência e um look editorial no mesmo book: 30 minutos, 15 a 20 fotografias retocadas, galeria privada numa semana. Desde 200 €, preço fixo.',
+      en: 'Agency digitals and one editorial look in the same portfolio: 30 minutes, 15–20 retouched photographs, private gallery within a week. From €270, fixed.',
+      pt: 'Polaroids de agência e um look editorial no mesmo book: 30 minutos, 15 a 20 fotografias retocadas, galeria privada numa semana. Desde 270 €, preço fixo.',
     },
     heading: { en: 'Digitals and editorial are not the same job', pt: 'Polaroids e editorial não são o mesmo trabalho' },
     paragraphs: {

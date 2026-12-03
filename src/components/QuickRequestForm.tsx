@@ -25,7 +25,7 @@ const UI = {
   budget: { en: 'Budget', pt: 'Orçamento' },
   occasion: { en: 'Occasion', pt: 'Ocasião' },
   occasionNone: { en: 'Choose…', pt: 'Escolher…' },
-  budgetHint: { en: 'e.g. €300', pt: 'p. ex. 300 €' },
+  budgetHint: { en: 'e.g. €400', pt: 'p. ex. 400 €' },
   optional: { en: 'optional', pt: 'opcional' },
   sending: { en: 'Sending…', pt: 'A enviar…' },
   promises: { en: 'What happens next', pt: 'O que acontece a seguir' },

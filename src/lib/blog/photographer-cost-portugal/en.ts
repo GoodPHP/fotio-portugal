@@ -8,24 +8,25 @@ import type { ArticleLocale } from '../types';
 export const en: ArticleLocale = {
   title: 'How Much Does a Photographer Cost in Portugal',
   summary:
-    'Photographer prices in Portugal: €200 for a 30-minute session with 15–20 edited photos, €1,400 for a wedding day, and what moves the price in between.',
+    'Photographer prices in Portugal: €270 for a 30-minute session with 15–20 edited photos, €1,900 for a wedding day, and what moves the price in between.',
   coverAlt: 'A family photographed on a session in Portugal',
   section: 'Prices',
-  body: `> **Short answer:** on this site, a 30-minute session with 15–20 edited photographs starts at €200: couples, families, proposals, portraits, holidays, headshots and property all start there. Longer formats cost more because they take longer: €290 for personal branding, €320 for restaurant and food, €900 for an elopement, €1,400 for a wedding day and €1,900 for a destination wedding. The price is confirmed in writing before you book.
+  body: `> **Short answer:** on this site, a 30-minute session with 15–20 edited photographs starts at €270: couples, families, portraits, holidays, headshots and property all start there. A proposal starts at €350, because the photographer scouts the spot and works hidden until the question is asked. Longer formats cost more because they take longer: €390 for personal branding, €450 for restaurant and food, €1,200 for an elopement, €1,900 for a wedding day and €2,600 for a destination wedding. The price is confirmed in writing before you book.
 
 "How much does a photographer cost?" usually gets the answer "it depends", which is true and not useful. This guide puts our own published prices side by side, explains what each one includes, and lists what makes a quote go up, so you can compare like with like whoever you book. It does not quote other photographers' rates: we do not have reliable figures for them, and an average invented for an article would not help you.
 
-## The short sessions: €200
+## The short sessions: from €270
 
-Most of what people book in Portugal is a short session: a couple on a viewpoint, a family on a beach, a proposal, a holiday portrait. All of these start at the same price, because they take the same time.
+Most of what people book in Portugal is a short session: a couple on a viewpoint, a family on a beach, a holiday portrait. These start at the same price, because they take the same time. A proposal costs a little more: the same half hour, plus the planning that keeps the photographer out of sight until the ring comes out.
 
 | Session | From | Time | Edited photos |
 | --- | --- | --- | --- |
-| [Couple](/services/couple), [family](/services/family), [proposal](/services/proposal) | €200 | 30 min | 15–20 |
-| [Holiday](/services/vacation), [honeymoon](/services/honeymoon) | €200 | 30 min | 15–20 |
-| [Portrait](/services/portrait), [maternity](/services/maternity), [newborn](/services/newborn) | €200 | 30 min | 15–20 |
-| [Corporate headshots](/services/headshots), [model portfolio](/services/book-de-modelo) | €200 | 30 min | 15–20 |
-| [Property and Alojamento Local](/services/real-estate) | €200 | 30 min | 15–20 |
+| [Couple](/services/couple), [family](/services/family) | €270 | 30 min | 15–20 |
+| [Holiday](/services/vacation), [honeymoon](/services/honeymoon) | €270 | 30 min | 15–20 |
+| [Portrait](/services/portrait), [maternity](/services/maternity), [newborn](/services/newborn) | €270 | 30 min | 15–20 |
+| [Corporate headshots](/services/headshots), [model portfolio](/services/book-de-modelo) | €270 | 30 min | 15–20 |
+| [Property and Alojamento Local](/services/real-estate) | €270 | 30 min | 15–20 |
+| [Proposal](/services/proposal) | €350 | 30 min | 15–20 |
 
 Delivery runs from 24 hours for property and remote-work headshots to 48–72 hours for most portraits; each service page states its own.
 
@@ -33,11 +34,11 @@ Delivery runs from 24 hours for property and remote-work headshots to 48–72 ho
 
 | Session | From | Time | Edited photos | Gallery within |
 | --- | --- | --- | --- | --- |
-| [Personal branding](/services/personal-brand) | €290 | 2 h 30 | 60 | 72 hours |
-| [Restaurant and food](/services/food) | €320 | 3 h | 30 | 72 hours |
-| [Elopement](/services/elopement) | €900 | 5 h | 200 | 2 weeks |
-| [Wedding](/services/wedding) | €1,400 | 10 h | 400 | 3 weeks |
-| [Destination wedding](/services/destination-wedding) | €1,900 | 12 h, plus a scouting visit the day before | 500 | 3 weeks |
+| [Personal branding](/services/personal-brand) | €390 | 2 h 30 | 60 | 72 hours |
+| [Restaurant and food](/services/food) | €450 | 3 h | 30 | 72 hours |
+| [Elopement](/services/elopement) | €1,200 | 5 h | 200 | 2 weeks |
+| [Wedding](/services/wedding) | €1,900 | 10 h | 400 | 3 weeks |
+| [Destination wedding](/services/destination-wedding) | €2,600 | 12 h, plus a scouting visit the day before | 500 | 3 weeks |
 
 The jump from a portrait to a wedding is not a different rate for the same work. A wedding day is ten hours on site instead of half an hour, and four hundred finished photographs instead of twenty.
 
@@ -79,12 +80,12 @@ All starting prices are on the [pricing](/pricing) page. Pick a session and a pl
     {
       question: 'How much is a 30-minute photoshoot in Portugal?',
       answer:
-        'On this site, €200 for 30 minutes and 15–20 edited photographs, for couples, families, proposals, portraits, holidays, headshots and property. The price is confirmed in writing before you book.',
+        'On this site, €270 for 30 minutes and 15–20 edited photographs, for couples, families, portraits, holidays, headshots and property; a proposal starts at €350. The price is confirmed in writing before you book.',
     },
     {
       question: 'How much does a wedding photographer cost in Portugal?',
       answer:
-        'Our wedding coverage starts at €1,400 for ten hours and 400 edited photographs, delivered within three weeks. An elopement starts at €900 for five hours; a destination wedding at €1,900 for twelve hours plus a scouting visit the day before.',
+        'Our wedding coverage starts at €1,900 for ten hours and 400 edited photographs, delivered within three weeks. An elopement starts at €1,200 for five hours; a destination wedding at €2,600 for twelve hours plus a scouting visit the day before.',
     },
     {
       question: 'Is travel included?',

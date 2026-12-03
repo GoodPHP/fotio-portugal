@@ -11,8 +11,8 @@ export const WEDDING_SERVICE_SEO: Record<string, ServiceSeo> = {
   wedding: {
     title: { en: 'Wedding Photographer in Portugal', pt: 'Fotógrafo de casamento' },
     description: {
-      en: 'Ten hours of wedding coverage, 400 edited photographs and a gallery in three weeks. A timing plan agreed a month beforehand. From €1,400, fixed.',
-      pt: 'Dez horas de cobertura, 400 fotografias editadas e galeria em três semanas. Plano de horários acordado um mês antes. Desde 1 400 €, preço fixo.',
+      en: 'Ten hours of wedding coverage, 400 edited photographs and a gallery in three weeks. A timing plan agreed a month beforehand. From €1,900, fixed.',
+      pt: 'Dez horas de cobertura, 400 fotografias editadas e galeria em três semanas. Plano de horários acordado um mês antes. Desde 1 900 €, preço fixo.',
     },
     heading: {
       en: 'Set the ceremony by the light, not by the lunch',
@@ -33,8 +33,8 @@ export const WEDDING_SERVICE_SEO: Record<string, ServiceSeo> = {
   elopement: {
     title: { en: 'Elopement Photographer, Portugal', pt: 'Fotógrafo de casamento íntimo' },
     description: {
-      en: 'Five hours, 200 edited photographs and no schedule to defend. Locations scouted for the hour you are actually there. From €900, agreed in writing.',
-      pt: 'Cinco horas, 200 fotografias editadas e nenhum horário a cumprir. Locais reconhecidos para a hora a que lá vai estar. Desde 900 €, acordado por escrito.',
+      en: 'Five hours, 200 edited photographs and no schedule to defend. Locations scouted for the hour you are actually there. From €1,200, agreed in writing.',
+      pt: 'Cinco horas, 200 fotografias editadas e nenhum horário a cumprir. Locais reconhecidos para a hora a que lá vai estar. Desde 1 200 €, acordado por escrito.',
     },
     heading: {
       en: 'What you gain by not having a schedule',
@@ -77,8 +77,8 @@ export const WEDDING_SERVICE_SEO: Record<string, ServiceSeo> = {
   proposal: {
     title: { en: 'Proposal Photographer in Portugal', pt: 'Fotógrafo para pedido de casamento' },
     description: {
-      en: 'The moment photographed from a distance, then the rest of the thirty minutes together. 15–20 edited photographs, gallery in 48 hours. From €200, fixed.',
-      pt: 'O momento fotografado à distância, e depois o resto dos trinta minutos juntos. 15 a 20 fotografias editadas, galeria em 48 h. Desde 200 €, preço fixo.',
+      en: 'The moment photographed from a distance, then the rest of the thirty minutes together. 15–20 edited photographs, gallery in 48 hours. From €350, fixed.',
+      pt: 'O momento fotografado à distância, e depois o resto dos trinta minutos juntos. 15 a 20 fotografias editadas, galeria em 48 h. Desde 350 €, preço fixo.',
     },
     heading: {
       en: 'Agree the spot and the minute the day before',
@@ -99,8 +99,8 @@ export const WEDDING_SERVICE_SEO: Record<string, ServiceSeo> = {
   couple: {
     title: { en: 'Couple Photo Session in Portugal', pt: 'Sessão de casal em Portugal' },
     description: {
-      en: 'Thirty minutes on foot through one neighbourhood, at the hour the light is low. 15–20 edited photographs, one location, gallery in 48–72 hours. From €200.',
-      pt: 'Trinta minutos a pé numa zona da cidade, à hora em que a luz é baixa. 15 a 20 fotografias editadas, um local, galeria em 48–72 horas. Desde 200 €, preço fixo.',
+      en: 'Thirty minutes on foot through one neighbourhood, at the hour the light is low. 15–20 edited photographs, one location, gallery in 48–72 hours. From €270.',
+      pt: 'Trinta minutos a pé numa zona da cidade, à hora em que a luz é baixa. 15 a 20 fotografias editadas, um local, galeria em 48–72 horas. Desde 270 €, preço fixo.',
     },
     heading: {
       en: 'The first few minutes are not the session',

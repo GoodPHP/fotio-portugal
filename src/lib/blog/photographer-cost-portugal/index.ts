@@ -19,6 +19,7 @@ const faqs = en.faqs.map((_, i) => ({
 export const PHOTOGRAPHER_COST_PORTUGAL: BlogPost = {
   slug: 'photographer-cost-portugal',
   date: '2026-11-30',
+  updated: '2026-12-03',
   readTime: '5 min',
   cover: 'services/family',
   title: localized((c) => c.title),
