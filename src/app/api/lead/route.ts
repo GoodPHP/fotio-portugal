@@ -3,6 +3,7 @@ import { getCity, getServiceByAnySlug } from '@/lib/catalog';
 import { LeadSchema, OTHER } from '@/lib/lead-schema';
 import { SITE_NAME } from '@/lib/site';
 import { sendTelegramAlert } from '@/lib/telegram';
+import { crmLine, sendToCrm } from '@/lib/crm';
 
 export const runtime = 'nodejs';
 
@@ -100,9 +101,12 @@ export async function POST(request: Request): Promise<Response> {
     `<b>Language:</b> ${data.locale}`,
   ].filter((l): l is string => l !== null);
 
-  const delivered = await sendTelegramAlert(lines.join('\n'));
-  if (!delivered) {
-    // Nobody has received this enquiry. The client says so and offers the
+  // The CRM first, so the alert can carry the link to the lead card. It never
+  // throws and waits at most 3 s.
+  const crm = await sendToCrm(data, { cityName: city?.name ?? null, serviceName: service?.name.en ?? null });
+  const delivered = await sendTelegramAlert(lines.join('\n') + crmLine(crm));
+  if (!delivered && !crm.ok) {
+    // Nobody has received this enquiry: neither Telegram nor the CRM. The client says so and offers the
     // same details as a prefilled WhatsApp message instead of a false success.
     return NextResponse.json({ ok: false, error: 'notify_failed' }, { status: 502 });
   }
