@@ -11,7 +11,9 @@ import type { Localized } from '../locales';
  * October 2026, landing on the hub; Lisbon: "lisbon photographer" and
  * "lisbon photoshoot", landing on the hub at positions 20–60; Sintra:
  * "fotógrafo casamento sintra", split between the proposal and couple leaves
- * at position ~45 while the wedding leaf is not indexed). The sentence
+ * at position ~45 while the wedding leaf is not indexed; Braga: "fotógrafo
+ * casamento braga", on the hub at ~15–25 while the indexed wedding leaf sits
+ * at ~57). The sentence
  * renders only while the leaf is live in that locale, so it can never point
  * at a 404.
  */
@@ -52,6 +54,15 @@ export const CITY_FEATURED_LEAF: Record<string, CityFeature> = {
       pt: 'Num casamento aqui, os retratos dos noivos fazem-se quase sempre na estrada da serra acima da vila, que é pública, gratuita e calma; um palácio no enquadramento precisa de autorização escrita da Parques de Sintra, por isso planeia-se cedo. Horários, autorizações e o trânsito de Verão na serra estão na página do nosso ',
     },
     link: { en: 'wedding photographer in Sintra', pt: 'fotógrafo de casamento em Sintra' },
+    after: { en: '.', pt: '.' },
+  },
+  braga: {
+    service: 'wedding',
+    before: {
+      en: 'Weddings here follow a day most guests already know: a church in the centre, a short walk for portraits beside the Sé, then a quinta in the Cávado valley for the meal and the main couple portraits before sunset. The parish rules, the drive to the quinta and why Bom Jesus is arranged in advance are on the page for our ',
+      pt: 'Os casamentos aqui seguem um dia que os convidados conhecem de cor: igreja no centro, uns minutos a pé para retratos junto à Sé, e depois uma quinta no vale do Cávado para o copo-d’água e os retratos dos noivos antes do pôr do sol. As regras da paróquia, o trajecto até à quinta e porque é que o Bom Jesus se combina antes estão na página do nosso ',
+    },
+    link: { en: 'wedding photographer in Braga', pt: 'fotógrafo de casamento em Braga' },
     after: { en: '.', pt: '.' },
   },
 };
