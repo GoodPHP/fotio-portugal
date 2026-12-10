@@ -21,6 +21,7 @@ export const CATEGORY_LABELS: Record<Locale, Record<ServiceCategory, string>> = 
     blog: 'Creators & influencers',
     commercial: 'Commercial & food',
     fashion: 'Fashion & lookbook',
+    video: 'Video & drone',
     other: 'Everything else',
   },
   pt: {
@@ -33,6 +34,7 @@ export const CATEGORY_LABELS: Record<Locale, Record<ServiceCategory, string>> = 
     blog: 'Criadores & influenciadores',
     commercial: 'Comercial & gastronomia',
     fashion: 'Moda & lookbook',
+    video: 'Vídeo & drone',
     other: 'Outros serviços',
   },
 };

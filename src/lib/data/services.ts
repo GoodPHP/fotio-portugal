@@ -743,4 +743,186 @@ export const SERVICES: Service[] = [
       },
     ],
   },
+
+  // ------------------------------------------------------------------- video
+  //
+  // Video and drone. Sold nationally rather than per place: `onlyIn: []`
+  // gives them no `service × city` pages, so no city page and no leaf links
+  // to a video session, and the sitemap gains the four service pages only.
+  // `editedPhotos` is 0 where nothing but footage is delivered; the cards and
+  // the page show `videoOutput` instead of a photo count.
+  {
+    slug: 'reels-video',
+    slugs: { pt: 'video-reels' },
+    onlyIn: [],
+    name: { en: 'Reels & short social video', pt: 'Reels e vídeo curto para redes sociais' },
+    category: 'video',
+    initialPrice: 290,
+    durationMinutes: 60,
+    editedPhotos: 0,
+    deliveryHours: 168,
+    videoOutput: { en: '3 vertical reels, 15–45 s', pt: '3 reels verticais, 15–45 s' },
+    description: {
+      en: 'An hour of filming in one place, cut into three vertical reels for Instagram, TikTok or YouTube Shorts.',
+      pt: 'Uma hora de filmagem num só sítio, montada em três reels verticais para Instagram, TikTok ou YouTube Shorts.',
+    },
+    deliverables: {
+      en: [
+        '60 minutes of filming, one location',
+        '3 edited vertical reels (9:16), 15–45 seconds each',
+        'Licensed music or a clean version for your own sound',
+        'Delivered within a week',
+      ],
+      pt: [
+        '60 minutos de filmagem, um local',
+        '3 reels verticais editados (9:16), de 15 a 45 segundos cada',
+        'Música licenciada ou versão limpa para usar o seu próprio som',
+        'Entrega em uma semana',
+      ],
+    },
+    faqs: [
+      {
+        question: {
+          en: 'Can the same session give us photographs as well?',
+          pt: 'A mesma sessão pode dar-nos também fotografias?',
+        },
+        answer: {
+          en: 'Yes, if you book it as a combined session. One person cannot film and photograph the same minute well, so for both you get a photographer and a videographer working side by side, or the hour is split between the two. The quote says which.',
+          pt: 'Sim, se a marcar como sessão combinada. Uma só pessoa não filma e fotografa bem o mesmo minuto, por isso para as duas coisas trabalham lado a lado um fotógrafo e um videógrafo, ou a hora é dividida entre os dois. O orçamento diz qual das opções.',
+        },
+      },
+    ],
+  },
+  {
+    slug: 'wedding-film',
+    slugs: { pt: 'filme-de-casamento' },
+    onlyIn: [],
+    name: { en: 'Wedding film', pt: 'Filme de casamento' },
+    category: 'video',
+    initialPrice: 1500,
+    durationMinutes: 480,
+    editedPhotos: 0,
+    deliveryHours: 504,
+    videoOutput: { en: '4–6 min film + ceremony', pt: 'Filme de 4–6 min + cerimónia' },
+    description: {
+      en: 'Eight hours of filming, from getting ready to the first dance, edited into a short film and a full ceremony cut.',
+      pt: 'Oito horas de filmagem, dos preparativos à primeira dança, montadas num filme curto e na cerimónia completa.',
+    },
+    deliverables: {
+      en: [
+        'Up to 8 hours of filming on the day',
+        'A 4–6 minute wedding film with licensed music',
+        'The ceremony and speeches as a full-length edit',
+        'Separate audio recorded for vows and speeches',
+        'Highlight film within three weeks',
+      ],
+      pt: [
+        'Até 8 horas de filmagem no dia',
+        'Um filme de casamento de 4 a 6 minutos com música licenciada',
+        'A cerimónia e os discursos numa montagem completa',
+        'Som gravado à parte para os votos e os discursos',
+        'Filme principal em três semanas',
+      ],
+    },
+    faqs: [
+      {
+        question: {
+          en: 'Do we need the videographer and the photographer from the same team?',
+          pt: 'O videógrafo e o fotógrafo têm de ser da mesma equipa?',
+        },
+        answer: {
+          en: 'It is not required, but it helps. Two people who have not worked together tend to end up in each other’s frames during the ceremony. Booked together through us, they agree positions before the day, and you deal with one quote and one point of contact.',
+          pt: 'Não é obrigatório, mas ajuda. Duas pessoas que nunca trabalharam juntas acabam muitas vezes no enquadramento uma da outra durante a cerimónia. Marcados em conjunto connosco, combinam posições antes do dia, e os noivos tratam de um só orçamento e de um só contacto.',
+        },
+      },
+    ],
+  },
+  {
+    slug: 'drone-video',
+    slugs: { pt: 'filmagem-com-drone' },
+    onlyIn: [],
+    name: { en: 'Drone photo & video', pt: 'Filmagem e fotografia com drone' },
+    category: 'video',
+    initialPrice: 350,
+    durationMinutes: 60,
+    editedPhotos: 15,
+    deliveryHours: 168,
+    videoOutput: { en: '15 aerial photos + 1 clip', pt: '15 fotos aéreas + 1 clip' },
+    description: {
+      en: 'Aerial photographs and a short edited clip from a registered drone operator, flown only where the rules allow it.',
+      pt: 'Fotografias aéreas e um clip curto editado, por um operador de drone registado, só onde as regras o permitem.',
+    },
+    deliverables: {
+      en: [
+        'Up to 60 minutes on location, flight time included',
+        '15 edited aerial photographs',
+        'One edited aerial clip of 30–60 seconds, horizontal or vertical',
+        'Airspace check for your location before the date',
+        'Delivered within a week',
+      ],
+      pt: [
+        'Até 60 minutos no local, incluindo o tempo de voo',
+        '15 fotografias aéreas editadas',
+        'Um clip aéreo editado de 30 a 60 segundos, horizontal ou vertical',
+        'Verificação do espaço aéreo do local antes da data',
+        'Entrega em uma semana',
+      ],
+    },
+    faqs: [
+      {
+        question: {
+          en: 'What happens if it is too windy to fly?',
+          pt: 'O que acontece se houver vento a mais para voar?',
+        },
+        answer: {
+          en: 'The pilot decides on the day, for safety, and the flight is moved to another date at no charge. On the Atlantic coast the wind usually drops early in the morning, which is also when the light is softest, so that is where we start.',
+          pt: 'Quem decide é o piloto, no dia, por segurança, e o voo passa para outra data sem custos. Na costa atlântica o vento costuma acalmar cedo de manhã, que é também quando a luz é mais suave, por isso é por aí que começamos.',
+        },
+      },
+    ],
+  },
+  {
+    slug: 'brand-film',
+    slugs: { pt: 'video-institucional' },
+    onlyIn: [],
+    name: { en: 'Hotel & brand film', pt: 'Vídeo institucional para hotéis e empresas' },
+    category: 'video',
+    initialPrice: 1200,
+    durationMinutes: 240,
+    editedPhotos: 0,
+    deliveryHours: 336,
+    videoOutput: { en: '60–90 s film + 3 cut-downs', pt: 'Filme de 60–90 s + 3 versões curtas' },
+    description: {
+      en: 'Half a day of filming at your hotel, restaurant or business, edited into a 60–90 second film and three short versions for social media.',
+      pt: 'Meio dia de filmagem no seu hotel, restaurante ou empresa, montado num filme de 60 a 90 segundos e em três versões curtas para redes sociais.',
+    },
+    deliverables: {
+      en: [
+        'Half a day of filming (up to 4 hours), one site',
+        'A 60–90 second film in 16:9 for your website',
+        '3 vertical cut-downs for social media',
+        'Commercial-use licence stated in the quote',
+        'Delivered within two weeks',
+      ],
+      pt: [
+        'Meio dia de filmagem (até 4 horas), um local',
+        'Um filme de 60 a 90 segundos em 16:9 para o seu site',
+        '3 versões verticais curtas para redes sociais',
+        'Licença de uso comercial indicada no orçamento',
+        'Entrega em duas semanas',
+      ],
+    },
+    faqs: [
+      {
+        question: {
+          en: 'Can staff and guests appear in the film?',
+          pt: 'Os funcionários e os hóspedes podem aparecer no filme?',
+        },
+        answer: {
+          en: 'Only with their written consent. Anyone recognisable signs an image release before they are filmed; guests who do not want to appear are kept out of frame. We bring the release form, and you decide who is asked.',
+          pt: 'Só com autorização escrita. Quem for reconhecível assina uma autorização de uso de imagem antes de ser filmado; os hóspedes que não querem aparecer ficam fora de campo. Levamos o formulário, e é o cliente que decide a quem se pede.',
+        },
+      },
+    ],
+  },
 ];

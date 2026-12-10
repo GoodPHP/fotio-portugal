@@ -24,9 +24,21 @@ export function citySlot(slug: string): string {
   return `cities/${slug}`;
 }
 
+/**
+ * Video services have no photographs of their own yet, so each borrows an
+ * existing photograph as its poster: the card, the hero and the share card.
+ * Nothing else changes — every photo session keeps its own slot.
+ */
+const SERVICE_POSTERS: Readonly<Record<string, string>> = {
+  'reels-video': 'services/lifestyle-portrait',
+  'wedding-film': 'services/wedding',
+  'drone-video': 'cities/algarve',
+  'brand-film': 'services/real-estate',
+};
+
 /** The slot holding a service's card photograph. */
 export function serviceSlot(slug: string): string {
-  return `services/${slug}`;
+  return SERVICE_POSTERS[slug] ?? `services/${slug}`;
 }
 
 /** One frame of a place's gallery, 1-indexed. */

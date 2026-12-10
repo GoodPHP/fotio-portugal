@@ -45,13 +45,13 @@ export const SEO_PROSE = {
   } as Localized<string[]>,
   facts: {
     en: [
-      { label: 'Session types', value: '19' },
+      { label: 'Session types', value: '23' },
       { label: 'Categories', value: '7' },
       { label: 'Cities covered', value: '12' },
       { label: 'Most galleries', value: '48–72h' },
     ],
     pt: [
-      { label: 'Tipos de sessão', value: '18' },
+      { label: 'Tipos de sessão', value: '22' },
       { label: 'Categorias', value: '9' },
       { label: 'Cidades cobertas', value: '12' },
       { label: 'Maioria das galerias', value: '48–72h' },

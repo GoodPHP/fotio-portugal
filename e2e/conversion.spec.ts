@@ -129,7 +129,9 @@ test.describe('nothing invented', () => {
   test('no rating, no review section, no "22 session types"', async ({ page }) => {
     for (const path of ['/', '/portfolio', '/reviews', '/about', '/services']) {
       await page.goto(path);
-      const html = await page.content();
+      // The catalogue numbers its cards (01, 02 …); with more than 21 services
+      // one card is numbered 22, which is a position, not a claim. Strip those.
+      const html = (await page.content()).replace(/<span aria-hidden="true"[^>]*tabular-nums[^>]*>\d+<\/span>/g, '');
       expect(html, path).not.toMatch(/"@type":"AggregateRating"/);
       expect(html, path).not.toMatch(/>22</);
       await expect(page.locator('#stories-heading')).toHaveCount(0);
