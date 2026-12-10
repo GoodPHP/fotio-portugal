@@ -49,6 +49,7 @@ import { portfolioImages } from '@/lib/portfolio';
 import { bookHref as bookHrefFor, leafHref, serviceAlternateParams } from '@/lib/routes';
 import { PROMO_IDS } from '@/lib/promo';
 import PromoLink from '@/components/promo/PromoLink';
+import VideoServicePage from '@/components/VideoServicePage';
 
 // Fully prerendered — see the note on the leaf route. Releasing the next batch
 // of drip-published pages is a rebuild, not a revalidation.
@@ -111,10 +112,15 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     title: serviceMetaTitle(service, name, locale),
     description: serviceMetaDescription(service, name, locale),
     ogImage: ogImagePath(serviceSlot(service.slug)),
-    ogImageAlt: {
-      en: `A ${name.toLowerCase()} photographed by the ${SITE_NAME} network in Portugal`,
-      pt: `Uma sessão de ${name.toLowerCase()} fotografada pela rede ${SITE_NAME} em Portugal`,
-    }[locale],
+    // Video services borrow a photograph as their poster; the alt says so
+    // rather than calling it footage.
+    ogImageAlt:
+      service.category === 'video'
+        ? { en: `${name} in Portugal by the ${SITE_NAME} network`, pt: `${name} em Portugal, pela rede ${SITE_NAME}` }[locale]
+        : {
+            en: `A ${name.toLowerCase()} photographed by the ${SITE_NAME} network in Portugal`,
+            pt: `Uma sessão de ${name.toLowerCase()} fotografada pela rede ${SITE_NAME} em Portugal`,
+          }[locale],
   });
 }
 
@@ -126,6 +132,9 @@ export default async function ServicePage({ params }: ServicePageProps) {
   if (!service) notFound();
   // Not yet at its drip-publish slot → behave as if it does not exist.
   if (!isServicePublished(service.slug)) notFound();
+
+  // Video services have their own template; every photo session below is unchanged.
+  if (service.category === 'video') return <VideoServicePage service={service} locale={locale} />;
 
   const name = tx(service.name, locale);
   const description = serviceDescription(name, locale, tx(service.description ?? { en: '' }, locale) || undefined);

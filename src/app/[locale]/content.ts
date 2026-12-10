@@ -65,13 +65,13 @@ export const SEO_PROSE = {
   facts: {
     en: [
       { label: 'Cities covered', value: '12' },
-      { label: 'Session types', value: '19' },
+      { label: 'Session types', value: '23' },
       { label: 'Most galleries', value: '48–72h' },
       { label: 'Deposit to enquire', value: '€0' },
     ],
     pt: [
       { label: 'Cidades cobertas', value: '12' },
-      { label: 'Tipos de sessão', value: '18' },
+      { label: 'Tipos de sessão', value: '22' },
       { label: 'Maioria das galerias', value: '48–72h' },
       { label: 'Sinal para orçamento', value: '0 €' },
     ],

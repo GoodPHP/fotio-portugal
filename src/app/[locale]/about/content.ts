@@ -301,13 +301,13 @@ export const SEO_PROSE = {
   facts: {
     en: [
       { label: 'Cities & destinations', value: '12' },
-      { label: 'Session types', value: '19' },
+      { label: 'Session types', value: '23' },
       { label: 'Most galleries', value: '48–72h' },
       { label: 'Refund guarantee', value: '100%' },
     ],
     pt: [
       { label: 'Cidades & destinos', value: '12' },
-      { label: 'Tipos de sessão', value: '18' },
+      { label: 'Tipos de sessão', value: '22' },
       { label: 'Maioria das galerias', value: '48–72h' },
       { label: 'Garantia de reembolso', value: '100%' },
     ],

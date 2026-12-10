@@ -11,6 +11,7 @@ const LABELS = {
   from: { en: 'From', pt: 'Desde' },
   session: { en: 'Session', pt: 'Sessão' },
   photos: { en: 'Edited photos', pt: 'Fotografias editadas' },
+  output: { en: 'You receive', pt: 'Recebe' },
   delivery: { en: 'Delivery', pt: 'Entrega' },
   details: { en: 'Details', pt: 'Detalhes' },
 } as const;
@@ -27,7 +28,10 @@ export default function PricingCard({ service, locale }: { service: Service; loc
   const name = tx(service.name, locale);
   const rows = [
     { k: LABELS.session[locale], v: formatDuration(service.durationMinutes, locale) },
-    { k: LABELS.photos[locale], v: formatPhotoCount(service) },
+    // A video service states what it delivers instead of a photo count.
+    service.videoOutput
+      ? { k: LABELS.output[locale], v: tx(service.videoOutput, locale) }
+      : { k: LABELS.photos[locale], v: formatPhotoCount(service) },
     { k: LABELS.delivery[locale], v: formatDelivery(service.deliveryHours, locale) },
   ];
 

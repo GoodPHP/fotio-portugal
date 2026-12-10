@@ -5,6 +5,7 @@ import { WEDDING_SERVICE_LANDING } from './service-landing-weddings';
 import { BUSINESS_SERVICE_LANDING } from './service-landing-business';
 import { COMMERCIAL_SERVICE_LANDING } from './service-landing-commercial';
 import { LIFESTYLE_SERVICE_LANDING } from './service-landing-lifestyle';
+import { VIDEO_SERVICE_LANDING } from './service-video';
 
 /**
  * The sections that turn a service page from a price card into a page someone
@@ -57,4 +58,5 @@ export const SERVICE_LANDING: Partial<Record<string, ServiceLanding>> = {
   ...BUSINESS_SERVICE_LANDING,
   ...COMMERCIAL_SERVICE_LANDING,
   ...LIFESTYLE_SERVICE_LANDING,
+  ...VIDEO_SERVICE_LANDING,
 };

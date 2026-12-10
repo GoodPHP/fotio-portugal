@@ -133,6 +133,7 @@ export type ServiceCategory =
   | 'blog'
   | 'commercial'
   | 'fashion'
+  | 'video'
   | 'other';
 
 export interface ServiceFAQ {
@@ -193,6 +194,12 @@ export interface Service {
   deliveryHours: number | readonly [number, number];
   deliverables: Localized<string[]>;
   faqs?: ServiceFAQ[];
+  /**
+   * Video services only: what the client receives, shown where a photo
+   * session shows its edited-photo count ("3 vertical reels, 15–45 s").
+   * Absent on every photo session, which keeps their cards as they were.
+   */
+  videoOutput?: Localized;
 }
 
 export interface BlogFAQ {

@@ -3,6 +3,7 @@ import { PEOPLE_SERVICE_SEO } from './service-seo-people';
 import { WEDDING_SERVICE_SEO } from './service-seo-weddings';
 import { BUSINESS_SERVICE_SEO } from './service-seo-business';
 import { LIFESTYLE_SERVICE_SEO } from './service-seo-lifestyle';
+import { VIDEO_SERVICE_SEO } from './service-video';
 
 /**
  * Authored SERP and long-form copy for every service, keyed by canonical slug.
@@ -33,4 +34,5 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
   ...WEDDING_SERVICE_SEO,
   ...BUSINESS_SERVICE_SEO,
   ...LIFESTYLE_SERVICE_SEO,
+  ...VIDEO_SERVICE_SEO,
 };
