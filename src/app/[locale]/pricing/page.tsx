@@ -16,7 +16,8 @@ import Faq from '@/components/Faq';
 import CtaBand from '@/components/CtaBand';
 import TrackView from '@/components/TrackView';
 import { CheckMark } from '@/components/Icons';
-import { serviceHref } from '@/lib/routes';
+import { serviceHref, blogHref } from '@/lib/routes';
+import { Link } from '@/i18n/navigation';
 import { PROMO_IDS } from '@/lib/promo';
 import PromoLink from '@/components/promo/PromoLink';
 import { META_TITLE, META_DESCRIPTION, OG_IMAGE_ALT, SEO_PROSE } from './content';
@@ -53,7 +54,15 @@ const COPY = {
     pt: 'Quer oferecer uma sessão? A sessão de casal, de família ou de pedido de casamento também existe como vale-presente.',
   },
   giftLink: { en: 'Gift card', pt: 'Vale-presente' },
+  guideNote: {
+    en: 'Comparing quotes from other photographers? What each price includes, what makes a quote go up and four questions to ask are in our',
+    pt: 'Está a comparar orçamentos de outros fotógrafos? O que cada preço inclui, o que faz subir um orçamento e quatro perguntas a fazer estão no nosso',
+  },
+  guideLink: { en: 'guide to photographer prices in Portugal', pt: 'guia de preços de fotógrafo em Portugal' },
 } as const;
+
+/** The price guide: linked from here because it is the page's own long-form explanation. */
+const PRICE_GUIDE_SLUG = 'photographer-cost-portugal';
 
 function c(key: Exclude<keyof typeof COPY, 'addons'>, locale: Locale): string {
   return COPY[key][locale];
@@ -201,6 +210,14 @@ export default async function PricingPage({
           <PromoLink href="/gift-card" promoId={PROMO_IDS.gift} placement="pricing" className="link-ruled">
             {c('giftLink', locale)}
           </PromoLink>
+        </p>
+
+        <p className="mt-3 text-brand-muted">
+          {c('guideNote', locale)}{' '}
+          <Link href={blogHref(PRICE_GUIDE_SLUG)} className="link-ruled">
+            {c('guideLink', locale)}
+          </Link>
+          .
         </p>
 
         <div className="mt-16 space-y-14">
