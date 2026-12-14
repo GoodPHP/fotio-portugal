@@ -13,7 +13,8 @@ import type { Localized } from '../locales';
  * "fotógrafo casamento sintra", split between the proposal and couple leaves
  * at position ~45 while the wedding leaf is not indexed; Braga: "fotógrafo
  * casamento braga", on the hub at ~15–25 while the indexed wedding leaf sits
- * at ~57). The sentence
+ * at ~57; Coimbra: "coimbra wedding photographer", on the hub at ~15
+ * while the indexed wedding leaf gets none of it). The sentence
  * renders only while the leaf is live in that locale, so it can never point
  * at a 404.
  */
@@ -63,6 +64,15 @@ export const CITY_FEATURED_LEAF: Record<string, CityFeature> = {
       pt: 'Os casamentos aqui seguem um dia que os convidados conhecem de cor: igreja no centro, uns minutos a pé para retratos junto à Sé, e depois uma quinta no vale do Cávado para o copo-d’água e os retratos dos noivos antes do pôr do sol. As regras da paróquia, o trajecto até à quinta e porque é que o Bom Jesus se combina antes estão na página do nosso ',
     },
     link: { en: 'wedding photographer in Braga', pt: 'fotógrafo de casamento em Braga' },
+    after: { en: '.', pt: '.' },
+  },
+  coimbra: {
+    service: 'wedding',
+    before: {
+      en: 'For a wedding here, the couple portraits usually go across the river to Parque Verde, with the whole old town and the tower behind you in the evening light; it is a public park, so no permit is needed. Why the hour before sunset shapes the timing plan, and which weeks in May and October to avoid, is on the page for our ',
+      pt: 'Num casamento aqui, os retratos dos noivos fazem-se quase sempre do outro lado do rio, no Parque Verde, com a cidade velha e a torre atrás e a luz do fim do dia; é um parque público, sem licença. Porque é que a hora antes do pôr do sol manda no plano de horários, e que semanas de Maio e Outubro evitar, está na página do nosso ',
+    },
+    link: { en: 'wedding photographer in Coimbra', pt: 'fotógrafo de casamento em Coimbra' },
     after: { en: '.', pt: '.' },
   },
 };
