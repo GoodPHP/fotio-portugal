@@ -45,13 +45,22 @@ import {
   leafPublishDate,
   latestPublishDate,
 } from '../src/lib/publishSchedule';
+import {
+  PRICES_UPDATED,
+  LEAF_COPY_UPDATED,
+  SERVICE_UPDATED,
+  CITY_UPDATED,
+  LEAF_UPDATED,
+  PAGE_UPDATED,
+  latestOf,
+} from '../src/lib/contentUpdated';
 
 /**
  * One sitemap row. Locale-bearing, because a service offered in only one
  * language must not appear under the other, and because translated slugs mean
  * the params differ per locale.
  */
-interface Entry {
+export interface Entry {
   locale: Locale;
   route: AppPathname;
   params?: RouteParams;
@@ -81,55 +90,66 @@ const STATIC_ROUTES: AppPathname[] = [
   '/gift-card',
 ];
 
-function buildEntries(): Entry[] {
-  const hubLastmod = latestPublishDate();
+/** Latest lastmod among entries of the given routes, or `fallback` if none. */
+function latestAmong(entries: Entry[], routes: AppPathname[], fallback: Date, now: Date): Date {
+  const dates = entries.filter((e) => routes.includes(e.route)).map((e) => e.lastModified);
+  return dates.length > 0 ? latestOf(dates, now) : fallback;
+}
+
+/**
+ * `<lastmod>` is when the page's content last changed (contentUpdated.ts), and
+ * never earlier than the day it was published, nor later than now. Hubs that
+ * list other pages take the latest lastmod of what they list.
+ */
+export function buildEntries(now: Date = new Date()): Entry[] {
+  const launch = latestPublishDate(now);
   const entries: Entry[] = [];
 
   for (const locale of LOCALES) {
-    for (const route of STATIC_ROUTES) {
-      // Noindex while it has nothing on it; see the reviews page's metadata.
-      if (route === '/reviews' && REVIEWS.length === 0) continue;
-      entries.push({ locale, route, lastModified: hubLastmod });
-    }
+    const content: Entry[] = [];
 
     for (const service of publishedServices()) {
       if (!serviceExistsIn(service, locale)) continue;
-      entries.push({
+      content.push({
         locale,
         route: '/services/[service]',
         params: { service: serviceSlug(service, locale) },
-        lastModified: servicePublishDate(service.slug),
+        lastModified: latestOf(
+          [servicePublishDate(service.slug, now), PRICES_UPDATED, SERVICE_UPDATED[service.slug]],
+          now,
+        ),
       });
     }
 
     for (const city of publishedCities()) {
-      entries.push({
+      content.push({
         locale,
         route: '/cities/[city]',
         params: { city: city.slug },
-        lastModified: cityPublishDate(city.slug),
+        lastModified: latestOf([cityPublishDate(city.slug, now), PRICES_UPDATED, CITY_UPDATED[city.slug]], now),
       });
     }
 
     for (const post of publishedBlogPosts()) {
-      entries.push({
+      content.push({
         locale,
         route: '/blog/[slug]',
         params: { slug: post.slug },
-        lastModified: blogPublishDate(post.slug),
+        lastModified: latestOf([blogPublishDate(post.slug, now), post.date, post.updated], now),
       });
     }
 
     // Photographer profiles exist only once there are real photographers, and
     // the index 404s until then; neither is listed before it exists.
     if (PHOTOGRAPHERS.length > 0) {
-      entries.push({ locale, route: '/photographers', lastModified: hubLastmod });
+      const lastModified = latestOf([PAGE_UPDATED['/photographers']], now);
+      content.push({ locale, route: '/photographers', lastModified });
       for (const photographer of PHOTOGRAPHERS) {
-        entries.push({
+        content.push({
           locale,
           route: '/photographers/[slug]',
           params: { slug: photographer.slug },
-          lastModified: hubLastmod,
+          lastModified,
         });
       }
     }
@@ -141,13 +161,41 @@ function buildEntries(): Entry[] {
     for (const { serviceId, city } of publishedIndexableLeaves(locale)) {
       const entity = getServiceById(serviceId);
       if (!entity) continue;
-      entries.push({
+      content.push({
         locale,
         route: '/services/[service]/[city]',
         params: { service: serviceSlug(entity, locale), city },
-        lastModified: leafPublishDate(serviceId, city),
+        lastModified: latestOf(
+          [
+            leafPublishDate(serviceId, city, now),
+            LEAF_COPY_UPDATED,
+            PRICES_UPDATED,
+            LEAF_UPDATED[`${serviceId}/${city}`],
+          ],
+          now,
+        ),
       });
     }
+
+    const services = latestAmong(content, ['/services/[service]', '/services/[service]/[city]'], launch, now);
+    const cities = latestAmong(content, ['/cities/[city]'], launch, now);
+    const blog = latestAmong(content, ['/blog/[slug]'], launch, now);
+    const hubDate: Partial<Record<AppPathname, Date>> = {
+      '/services': services,
+      '/cities': cities,
+      '/blog': blog,
+      '/pricing': services,
+      // The home page links to services, cities and the latest articles.
+      '/': latestOf([services, cities, blog], now),
+    };
+
+    for (const route of STATIC_ROUTES) {
+      // Noindex while it has nothing on it; see the reviews page's metadata.
+      if (route === '/reviews' && REVIEWS.length === 0) continue;
+      const lastModified = latestOf([hubDate[route] ?? launch, PAGE_UPDATED[route]], now);
+      entries.push({ locale, route, lastModified });
+    }
+    entries.push(...content);
   }
 
   return entries;
@@ -197,4 +245,5 @@ function main(): void {
   console.log(`[sitemap] wrote ${entries.length} URLs (${perLocale}) → public/sitemap.xml`);
 }
 
-main();
+// Run when executed (`tsx scripts/generate-sitemap.ts`), not when a test imports it.
+if (process.argv[1]?.endsWith('generate-sitemap.ts')) main();

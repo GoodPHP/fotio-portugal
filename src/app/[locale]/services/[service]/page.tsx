@@ -4,6 +4,7 @@ import Picture from '@/components/Picture';
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import {
+  getServiceById,
   getServiceBySlug,
   getCategoryLabel,
   publishedServices,
@@ -46,7 +47,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import Photographers from '@/components/Photographers';
 import ClientStories from '@/components/ClientStories';
 import { portfolioImages } from '@/lib/portfolio';
-import { bookHref as bookHrefFor, leafHref, serviceAlternateParams } from '@/lib/routes';
+import { bookHref as bookHrefFor, leafHref, serviceHref, serviceAlternateParams } from '@/lib/routes';
 import { PROMO_IDS } from '@/lib/promo';
 import PromoLink from '@/components/promo/PromoLink';
 import VideoServicePage from '@/components/VideoServicePage';
@@ -147,6 +148,8 @@ export default async function ServicePage({ params }: ServicePageProps) {
   // Only link to leaf pages (service × city) that are already published, so the
   // grid never points at a 404.
   const cities = publishedCitiesForService(service.slug, locale);
+  // The wedding page links its smaller sibling, which had almost no links in.
+  const elopement = service.slug === 'wedding' ? getServiceById('elopement') : undefined;
 
   // The booking form preselects the service, so the reader arrives at a form
   // that already knows what they came for.
@@ -427,6 +430,27 @@ export default async function ServicePage({ params }: ServicePageProps) {
             <PromoLink href="/services/christmas-proposal" promoId={PROMO_IDS.proposal} placement="proposal_service" className="btn btn-outline justify-center">
               {{ en: 'Christmas proposal', pt: 'Pedido de casamento no Natal' }[locale]}
             </PromoLink>
+          </div>
+        </section>
+      )}
+
+      {service.slug === 'wedding' && elopement && isServicePublished(elopement.slug) && serviceExistsIn(elopement, locale) && (
+        <section aria-labelledby="service-elopement-heading" className="mx-auto max-w-[92rem] px-6 pb-12">
+          <div className="tile flex flex-col gap-4 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-2xl">
+              <h2 id="service-elopement-heading" className="font-display text-2xl font-bold text-brand-dark">
+                {{ en: 'Just the two of you?', pt: 'Só os dois?' }[locale]}
+              </h2>
+              <p className="mt-2 text-brand-muted">
+                {{
+                  en: `An elopement is ${elopement.durationMinutes / 60} hours and ${formatPhotoCount(elopement)} photographs, and the day can move with the weather — from ${formatPrice(elopement.initialPrice, 'en')}.`,
+                  pt: `Um casamento íntimo são ${elopement.durationMinutes / 60} horas e ${formatPhotoCount(elopement)} fotografias, e o dia pode mudar com o tempo — desde ${formatPrice(elopement.initialPrice, 'pt')}.`,
+                }[locale]}
+              </p>
+            </div>
+            <Link href={serviceHref(elopement, locale)} className="btn btn-outline justify-center">
+              {{ en: 'See elopement photography', pt: 'Ver casamento íntimo' }[locale]}
+            </Link>
           </div>
         </section>
       )}

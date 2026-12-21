@@ -58,7 +58,10 @@ export const CITY_SEO: Record<string, CitySeo> = {
     },
   },
   madeira: {
-    title: { en: 'Photographer in Madeira', pt: 'Fotógrafo na Madeira' },
+    // EN names the price: the hub climbed to ~12 ("photographer madeira" ~9)
+    // in Dec 2026 with 0 clicks. The figure is the lowest session price sold
+    // here; city-seo-price.test.ts fails if services.ts moves it.
+    title: { en: 'Photographer in Madeira from €270, Fixed Price', pt: 'Fotógrafo na Madeira' },
     description: {
       en: 'Book a photographer in Madeira. The photograph is above the cloud at Pico do Arieiro, and the car park fills before dawn. Fixed price, gallery in 48–72h.',
       pt: 'Fotógrafo na Madeira. A fotografia está acima da nuvem no Pico do Arieiro, e o parque enche antes de amanhecer. Preço fixo, galeria em 48–72 h.',

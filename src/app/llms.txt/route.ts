@@ -5,6 +5,7 @@ import {
   publishedServices,
   serviceSlug,
   serviceExistsIn,
+  trustStats,
 } from '@/lib/catalog';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 import { absoluteUrl } from '@/lib/urls';
@@ -52,7 +53,7 @@ export function GET(): Response {
   push('## Primary hubs');
   const hubs = [
     ['/', 'overview, how it works, featured cities and services'],
-    ['/services', `all ${services.length} session types`],
+    ['/services', `${trustStats('en').sessionTypes} session types in English, ${trustStats('pt').sessionTypes} in Portuguese`],
     ['/cities', `all ${cities.length} cities and destinations`],
     ['/pricing', 'fixed prices for every service'],
     ['/portfolio', 'sample work, filterable by category'],
