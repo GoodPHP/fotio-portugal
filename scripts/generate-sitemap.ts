@@ -184,7 +184,7 @@ export function buildEntries(now: Date = new Date()): Entry[] {
       '/services': services,
       '/cities': cities,
       '/blog': blog,
-      '/pricing': latestOf([services, PAGE_UPDATED['/pricing']], now),
+      '/pricing': services,
       // The home page links to services, cities and the latest articles.
       '/': latestOf([services, cities, blog], now),
     };
@@ -192,7 +192,7 @@ export function buildEntries(now: Date = new Date()): Entry[] {
     for (const route of STATIC_ROUTES) {
       // Noindex while it has nothing on it; see the reviews page's metadata.
       if (route === '/reviews' && REVIEWS.length === 0) continue;
-      const lastModified = hubDate[route] ?? latestOf([launch, PAGE_UPDATED[route]], now);
+      const lastModified = latestOf([hubDate[route] ?? launch, PAGE_UPDATED[route]], now);
       entries.push({ locale, route, lastModified });
     }
     entries.push(...content);

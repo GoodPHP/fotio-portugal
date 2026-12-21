@@ -1,11 +1,17 @@
 import type { Localized } from '@/lib/locales';
+import { trustStats } from '@/lib/catalog';
 
 /**
  * Search-facing copy for the services hub: SERP title and description, plus the
  * long-form passage that closes the page below the filterable catalogue.
  *
- * Both languages are authored rather than translated.
+ * Both languages are authored rather than translated. The number of session
+ * types is read from the catalogue, so a new service cannot leave the copy
+ * claiming an old figure.
  */
+
+const EN_TYPES = trustStats('en').sessionTypes;
+const PT_TYPES = trustStats('pt').sessionTypes;
 
 /** ≤60 chars once the layout appends the brand suffix. */
 export const META_TITLE: Localized = {
@@ -14,20 +20,20 @@ export const META_TITLE: Localized = {
 };
 
 export const META_DESCRIPTION: Localized = {
-  en: '19 session types across Portugal: couples, proposals, families, weddings, portraits and more. Clear prices confirmed before you book.',
-  pt: '18 tipos de sessão em Portugal: retrato, casal, família, casamento, empresa e gastronomia. Preços claros, confirmados antes de reservar.',
+  en: `${EN_TYPES} session types across Portugal: couples, proposals, families, weddings, video and more. Clear prices confirmed before you book.`,
+  pt: `${PT_TYPES} tipos de sessão em Portugal: retrato, casal, família, casamento, empresa e gastronomia. Preços claros, confirmados antes de reservar.`,
 };
 
 export const OG_IMAGE_ALT: Localized = {
-  en: 'A portrait session — one of twenty-two photography services available across Portugal',
-  pt: 'Uma sessão de retrato — um dos vinte e dois serviços disponíveis em todo o Portugal',
+  en: 'A portrait session, one of the photography services available across Portugal',
+  pt: 'Uma sessão de retrato, um dos serviços de fotografia disponíveis em todo o Portugal',
 };
 
 export const SEO_PROSE = {
   eyebrow: { en: 'About these services', pt: 'Sobre estes serviços' } as Localized,
   heading: {
-    en: 'One catalogue, one price list, twenty-two kinds of session',
-    pt: 'Um catálogo, uma tabela de preços, vinte e dois tipos de sessão',
+    en: `One catalogue, one price list, ${EN_TYPES} kinds of session`,
+    pt: `Um catálogo, uma tabela de preços, ${PT_TYPES} tipos de sessão`,
   } as Localized,
   paragraphs: {
     en: [
@@ -45,7 +51,7 @@ export const SEO_PROSE = {
   } as Localized<string[]>,
   facts: {
     en: [
-      { label: 'Session types', value: '23' },
+      { label: 'Session types', value: String(EN_TYPES) },
       { label: 'Categories', value: '7' },
       { label: 'Cities covered', value: '12' },
       { label: 'Most galleries', value: '48–72h' },

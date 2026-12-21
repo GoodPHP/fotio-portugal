@@ -54,13 +54,14 @@ export const LEAF_UPDATED: Readonly<Record<string, string>> = {
 };
 
 /**
- * Static pages that do not show prices, by route. Hubs that list other pages
- * (/, /services, /cities, /blog, /pricing) are derived from what they list in
- * the sitemap generator instead.
+ * Static pages, by route, when their own copy changed. Hubs that list other
+ * pages (/, /services, /cities, /blog, /pricing) also take the latest date of
+ * what they list, in the sitemap generator.
  */
 export const PAGE_UPDATED: Readonly<Record<string, string>> = {
   // Links the price guide (PR #17); /pricing also takes the services' dates.
   '/pricing': '2026-12-14',
+  '/services': '2026-12-21',
   '/portfolio': '2026-09-22',
   '/reviews': '2026-10-18',
   '/about': '2026-12-10',
