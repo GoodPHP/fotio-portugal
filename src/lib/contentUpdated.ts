@@ -45,6 +45,7 @@ export const CITY_UPDATED: Readonly<Record<string, string>> = {
   sintra: '2026-11-02',
   braga: '2026-12-07',
   coimbra: '2026-12-14',
+  madeira: '2026-12-21',
 };
 
 /** Leaves, keyed `service/city`, where the copy itself changed after LEAF_COPY_UPDATED. */
