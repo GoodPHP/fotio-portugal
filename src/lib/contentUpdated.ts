@@ -25,7 +25,7 @@ export const PRICES_UPDATED = '2026-12-03';
 /** Every service × city page got its own copy on this day. */
 export const LEAF_COPY_UPDATED = '2026-10-13';
 
-/** Service hubs, keyed by `Service.slug`. Leaves of that service inherit it. */
+/** Service hubs, keyed by `Service.slug`. Their leaves do not inherit it: see LEAF_UPDATED. */
 export const SERVICE_UPDATED: Readonly<Record<string, string>> = {
   // Opened in English as /services/model-portfolio (PR #8).
   'book-de-modelo': '2026-11-17',
@@ -34,6 +34,8 @@ export const SERVICE_UPDATED: Readonly<Record<string, string>> = {
   'wedding-film': '2026-12-10',
   'drone-video': '2026-12-10',
   'brand-film': '2026-12-10',
+  // Links the elopement page.
+  wedding: '2026-12-21',
 };
 
 /** City hubs, keyed by `City.slug`: title or in-copy link changes. */
