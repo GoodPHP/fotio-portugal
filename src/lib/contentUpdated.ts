@@ -41,7 +41,7 @@ export const SERVICE_UPDATED: Readonly<Record<string, string>> = {
 /** City hubs, keyed by `City.slug`: title or in-copy link changes. */
 export const CITY_UPDATED: Readonly<Record<string, string>> = {
   lisboa: '2026-10-26',
-  evora: '2026-11-16',
+  evora: '2026-12-28',
   sintra: '2026-11-02',
   braga: '2026-12-07',
   coimbra: '2026-12-14',

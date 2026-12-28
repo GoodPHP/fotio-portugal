@@ -8,6 +8,7 @@ import {
   trustStats,
 } from '@/lib/catalog';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
+import { REVIEWS } from '@/lib/data/reviews';
 import { absoluteUrl } from '@/lib/urls';
 import { LOCALES, DEFAULT_LOCALE, tx, type Locale } from '@/lib/locales';
 import { pathnames, type AppPathname } from '@/i18n/pathnames';
@@ -51,20 +52,22 @@ export function GET(): Response {
   push();
 
   push('## Primary hubs');
-  const hubs = [
+  const hubs: (readonly [AppPathname, string])[] = [
     ['/', 'overview, how it works, featured cities and services'],
     ['/services', `${trustStats('en').sessionTypes} session types in English, ${trustStats('pt').sessionTypes} in Portuguese`],
     ['/cities', `all ${cities.length} cities and destinations`],
     ['/pricing', 'fixed prices for every service'],
     ['/portfolio', 'sample work, filterable by category'],
-    ['/reviews', 'client reviews and the aggregate rating'],
     ['/blog', 'guides on locations, seasons, permits and planning'],
     ['/about', 'how the network is vetted and how booking works'],
     ['/contact', 'enquiries'],
     ['/book', 'the booking form'],
     ['/services/christmas-proposal', 'Christmas and New Year proposal photography in Lisbon, Sintra and Porto'],
     ['/gift-card', 'gift cards for a couple, family or proposal session'],
-  ] as const;
+  ];
+  // /reviews is noindex and outside the sitemap until real reviews exist, so
+  // it is only listed once there is something on it to describe.
+  if (REVIEWS.length > 0) hubs.splice(5, 0, ['/reviews', 'client reviews and the aggregate rating']);
   for (const [route, note] of hubs) {
     push(`- [${route}](${absoluteUrl(DEFAULT_LOCALE, route)}): ${note}`);
   }
