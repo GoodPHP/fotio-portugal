@@ -20,3 +20,20 @@ test('every price in a city title is the lowest session price in that city', () 
     }
   }
 });
+
+// A description may quote more than one price (a wedding and the cheapest
+// session), so each figure only has to be a price that city actually sells.
+test('every price in a city description is a price sold in that city', () => {
+  for (const [city, seo] of Object.entries(CITY_SEO)) {
+    for (const locale of LOCALES) {
+      const description = seo.description[locale] ?? '';
+      const prices = publishedServices()
+        .filter((s) => serviceExistsIn(s, locale) && serviceSoldIn(s, city))
+        .map((s) => s.initialPrice);
+      for (const match of description.matchAll(/€\s?([\d.,]+)|([\d.,]+)\s?€/g)) {
+        const quoted = Number((match[1] ?? match[2]).replace(/[.,]/g, ''));
+        assert.ok(prices.includes(quoted), `${city} ${locale}: "${description}"`);
+      }
+    }
+  }
+});

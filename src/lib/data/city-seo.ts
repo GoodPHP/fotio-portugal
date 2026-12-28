@@ -85,9 +85,11 @@ export const CITY_SEO: Record<string, CitySeo> = {
     // EN names weddings: 56 of the hub's 71 impressions (28 days to 2026-11-13)
     // were "evora wedding photographer", at position ~11, while the wedding
     // leaf it links from the copy was still not crawled four weeks on.
+    // EN description carries the wedding price (2026-12-28): the query sat at
+    // ~10.5 with 0 clicks and the old snippet named no price.
     title: { en: 'Évora Wedding Photographer & Photo Sessions', pt: 'Fotógrafo em Évora' },
     description: {
-      en: 'Wedding photographer and photo sessions in Évora: a walled town you cross in eleven minutes, so portraits are a walk, not a drive. Not 11–6 in summer.',
+      en: 'Wedding photographer in Évora from €1,900: 10 hours from getting ready to the party, portraits between temple and aqueduct. Photo sessions from €270.',
       pt: 'Fotógrafo em Évora. Uma vila intramuros que se atravessa em onze minutos, por isso uma sessão usa seis locais. No Verão, não entre as onze e as seis.',
     },
   },
